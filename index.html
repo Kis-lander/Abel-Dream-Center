@@ -7,7 +7,7 @@
     <!-- CDN Tailwind -->
      <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen bg-blue-100 text-gray-800 font-sans flex flex-col">
+<body class="min-h-screen box-border bg-blue-200 text-gray-800 font-sans flex flex-col">
     <header class="flex justify-between items-center px-8 py-4 bg-bleu-100">
     <!--logo-->
     <div class="flex items-center space-x-2">
@@ -15,25 +15,29 @@
     </div>
     <!--Menu-->
     <nav class="flex items-center space-x-20">
-        <a href="#about" class="text-gray-700 hover : font-medium transition-colors">About</a>
-        <a href="#items" class="text-gray-700 hover : font-medium transition-colors">Items</a>
-        <a href="#contact" class="bg-red-500 text-white px-4 py-2 rounded-full hover : bg-red-500 transition">Contact</a>
+        <a href="#about" class="text-gray-700 font-bold hover:text-red-700 transition">About</a>
+        <a href="#items" class="text-gray-700 font-bold hover:text-red-700 transition">Items</a>
+        <a href="#contact" class="bg-red-500 text-white px-4 py-1 rounded-full hover:bg-red-700 transition">Contact</a>
     </nav>
 </header>
   <!-- Main -->
-<main>
-    <div>
-        <section>
-            <h1 class="text-3xl font-bold text-red-600">Abel Dream Center</h1>
-            <p></p>
-            <p></p>
-            <div>
-                <button></button>
-                <button></button>
-            </div>
-        </section>
-        <div><img src="#" alt="Ordi"></div>
-    </div>
+<main class="">   
+    <section class="flex-1 flex flex-row items-center justify-center gap-60 text-start pl-10 pr-10 pt-40">
+        <div class="w-1/3">    
+            <h1 class="text-4xl font-bold text-red-600 mb-4">Abel Dream Center</h1>
+            <p class="max-w-x1 text-1xl font-semibold text-gray-700 mb-4">
+                Vente d’ordinateurs portables et fixes d’occasion d’Europe et autres accessoires informatiques à un prix abordable.
+            </p>
+            <p class="max-w-x1 text-1xl font-semibold text-gray-700 mb-6">La livraison à domicile est également possible.</p>
+            <nav class="flex space-x-4">
+                <a href="#about" class="bg-red-400 text-white px-5 py-1 rounded-full hover:bg-red-600 transition">About</a>
+                <a href="#items" class="bg-blue-600 text-white px-5 py-1 rounded-full hover:bg-blue-800 transition">Items</a>
+            </nav>
+        </div>
+        <div>    
+            <div class="w-60 h-70"><img src="Image_Ordi.JPG" alt="Ordi"></div>
+        </div>
+    </section>
 </main>
   <!-- footer -->
 <footer></footer>   
