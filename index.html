@@ -1,45 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abel Dream Center</title>
-    <!-- CDN Tailwind -->
-     <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abel Dream Center</title>
+  <!-- CDN Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen box-border bg-blue-200 text-gray-800 font-sans flex flex-col">
-    <header class="flex justify-between items-center px-8 py-4 bg-bleu-100">
-    <!--logo-->
+  <!-- HEADER -->
+  <header class="flex justify-between items-center px-6 py-4 bg-blue-100 shadow-md">
+    <!-- Logo -->
     <div class="flex items-center space-x-2">
-        <img src="My_logo.JPG" alt="logo" class="h-10 w-auto">
+      <img src="My_logo.JPG" alt="Logo" class="h-10 w-auto" />
+      <span class="text-lg font-bold text-gray-800">Abel Dream Center</span>
     </div>
-    <!--Menu-->
-    <nav class="flex items-center space-x-20">
-        <a href="#about" class="text-gray-700 font-bold hover:text-red-700 transition">About</a>
-        <a href="#items" class="text-gray-700 font-bold hover:text-red-700 transition">Items</a>
-        <a href="#contact" class="bg-red-500 text-white px-4 py-1 rounded-full hover:bg-red-700 transition">Contact</a>
+
+    <!-- Menu Desktop -->
+    <nav class="hidden md:flex items-center space-x-6">
+      <a href="#about" class="text-gray-700 hover:text-red-500 font-medium transition">About</a>
+      <a href="#items" class="text-gray-700 hover:text-red-500 font-medium transition">Items</a>
+      <a href="#contact" class="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-700 transition">Contact</a>
     </nav>
-</header>
-  <!-- Main -->
-<main class="">   
-    <section class="flex-1 flex flex-row items-center justify-center gap-60 text-start pl-10 pr-10 pt-40">
-        <div class="w-1/3">    
-            <h1 class="text-4xl font-bold text-red-600 mb-4">Abel Dream Center</h1>
-            <p class="max-w-x1 text-1xl font-semibold text-gray-700 mb-4">
-                Vente d’ordinateurs portables et fixes d’occasion d’Europe et autres accessoires informatiques à un prix abordable.
-            </p>
-            <p class="max-w-x1 text-1xl font-semibold text-gray-700 mb-6">La livraison à domicile est également possible.</p>
-            <nav class="flex space-x-4">
-                <a href="#about" class="bg-red-400 text-white px-5 py-1 rounded-full hover:bg-red-600 transition">About</a>
-                <a href="#items" class="bg-blue-600 text-white px-5 py-1 rounded-full hover:bg-blue-800 transition">Items</a>
-            </nav>
-        </div>
-        <div>    
-            <div class="w-60 h-70"><img src="Image_Ordi.JPG" alt="Ordi"></div>
-        </div>
+
+    <!-- Bouton Hamburger (mobile) -->
+    <button id="menu-btn" class="md:hidden flex flex-col space-y-1.5 focus:outline-none">
+      <span class="block w-6 h-0.5 bg-gray-800"></span>
+      <span class="block w-6 h-0.5 bg-gray-800"></span>
+      <span class="block w-6 h-0.5 bg-gray-800"></span>
+    </button>
+  </header>
+
+  <!-- Menu Mobile -->
+  <nav id="mobile-menu" class="hidden flex flex-col bg-blue-50 text-center py-4 space-y-4 md:hidden">
+    <a href="#about" class="text-gray-700 hover:text-red-500 font-medium transition">About</a>
+    <a href="#items" class="text-gray-700 hover:text-red-500 font-medium transition">Items</a>
+    <a href="#contact" class="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition w-fit mx-auto">Contact</a>
+  </nav>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  </script>
+
+  <!-- MAIN -->
+  <main>
+    <section class="flex-1 flex flex-col md:flex-row items-center justify-center gap-10 md:gap-20 lg:gap-40 px-6 py-20 md:py-32 text-center md:text-start">
+      <!-- Texte -->
+      <div class="w-full md:w-1/2">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-red-600 mb-4">Abel Dream Center</h1>
+        <p class="max-w-xl text-base sm:text-lg font-semibold text-gray-700 mb-4">
+          Vente d’ordinateurs portables et fixes d’occasion d’Europe et autres accessoires informatiques à un prix abordable.
+        </p>
+        <p class="max-w-xl text-base sm:text-lg font-semibold text-gray-700 mb-6">
+          La livraison à domicile est également possible.
+        </p>
+        <nav class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+          <a href="#about" class="bg-red-400 text-white px-6 py-2 rounded-full hover:bg-red-600 transition">About</a>
+          <a href="#items" class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-800 transition">Items</a>
+        </nav>
+      </div>
+
+      <!-- Image -->
+      <div class="w-full md:w-1/2 flex justify-center">
+        <img src="Image_Ordi.JPG" alt="Ordi" class="w-64 sm:w-80 md:w-96 rounded-lg shadow-md" />
+      </div>
     </section>
-</main>
-  <!-- footer -->
-<footer></footer>   
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="flex flex-col md:flex-row flex-wrap justify-between items-center bg-gray-400 text-white text-sm py-6 px-6 gap-6 md:gap-0">
+    <div class="text-center md:text-left">
+      <h4 class="mb-2 font-semibold">Téléphone</h4>
+      <p>+243 896 940 295</p>
+    </div>
+
+    <div class="text-center md:text-left">
+      <h4 class="mb-2 font-semibold">Email</h4>
+      <p>abeltenda@gmail.com</p>
+    </div>
+
+    <div class="text-center">
+      <h4 class="mb-2 font-semibold">Suivez-moi</h4>
+      <nav class="flex justify-center gap-3">
+        <a href="https://www.instagram.com/abeltenda/"><img class="w-6 h-6" src="Instagram icon.png" alt="instagram icon"></a>
+        <a href="https://www.linkedin.com/feed/"><img class="w-6 h-6" src="linkedin icon.png" alt="Linkedin icon"></a>
+        <a href="https://x.com/home"><img class="w-6 h-6" src="twitter icon.png" alt="twitter icon"></a>
+      </nav>
+    </div>
+
+    <div class="text-center md:text-right">
+      <p class="text-xs">© 2025 By Abel Kisuelele</p>
+    </div>
+  </footer>
 </body>
 </html>
